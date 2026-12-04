@@ -1,0 +1,2150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087a55">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="SapaWarga — layanan informasi masyarakat yang mudah, cepat, dan ramah.">
+  <title>SapaWarga — Melayani dengan Hati</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --green: #087a55;
+  --green-dark: #06583d;
+  --green-deep: #15382e;
+  --mint: #dff3eb;
+  --mint-2: #eff8f4;
+  --ink: #182923;
+  --muted: #5d6e66;
+  --line: #e1eae5;
+  --surface: #ffffff;
+  --soft: #f4f8f6;
+  --shadow: 0 20px 55px rgba(24, 59, 50, 0.08);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  min-width: 320px;
+}
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+
+.nav-link:focus-visible, button:focus-visible, a:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #79c9a6;
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1320px, calc(100% - 64px));
+  margin: auto;
+}
+
+.topline {
+  background: #123d30;
+  color: #dcece5;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.top-inner {
+  height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-header {
+  height: 84px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.nav-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.brand-mark { width: 44px; height: 44px; transition: transform 0.35s var(--ease-smooth); }
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.04); }
+.brand-name {
+  font: 800 21px Manrope, sans-serif;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+.brand-name > span { color: var(--green); }
+.brand-name small {
+  display: block;
+  color: var(--muted);
+  font: 500 10px 'DM Sans', sans-serif;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.main-nav {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+.nav-link {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  position: relative;
+  padding: 30px 0;
+  transition: color 0.2s ease;
+}
+.nav-link:hover, .nav-link.active { color: var(--green); }
+.nav-link:after {
+  content: "";
+  height: 2.5px;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  background: var(--green);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.28s var(--ease-smooth);
+}
+.nav-link.active:after { transform: scaleX(1); }
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 11px 20px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.24s var(--ease-smooth), background-color 0.2s ease, box-shadow 0.24s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(8, 122, 85, 0.18);
+}
+.btn-primary:hover {
+  background: var(--green-dark);
+  box-shadow: 0 12px 26px rgba(8, 122, 85, 0.25);
+}
+.btn-outline { border-color: #c5d6cd; color: var(--green); background: transparent; }
+.btn-outline:hover { background: var(--mint-2); }
+.btn-soft { background: #e6f4ed; color: var(--green); }
+.btn-soft:hover { background: #d6ede1; }
+.btn-white { background: #fff; color: var(--green-dark); }
+.btn-white:hover { background: #f2faf6; }
+.btn-glass {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
+.btn-small { padding: 9px 15px; font-size: 12.5px; }
+.btn-large { padding: 14px 24px; font-size: 14px; }
+.btn-block { width: 100%; margin-top: 8px; }
+.btn-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.icon-btn, .menu-toggle {
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 11px;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.icon-btn:hover { background: var(--soft); transform: translateY(-1px); }
+.menu-toggle { display: none; }
+
+.hero {
+  overflow: hidden;
+  background: linear-gradient(115deg, #f3faf6 0%, #f9fcfa 55%, #ebf7f0 100%);
+  padding: 90px 0 86px;
+  position: relative;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(8, 122, 85, 0.08);
+  border-radius: 50%;
+  right: -160px;
+  top: -220px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 56px;
+}
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--green);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #56b996;
+  box-shadow: 0 0 0 5px #dff3eb;
+  animation: pulseDot 2.5s infinite ease-in-out;
+}
+.hero h1 {
+  font: 800 clamp(36px, 4.2vw, 58px)/1.13 Manrope, sans-serif;
+  letter-spacing: -2.2px;
+  margin: 0 0 22px;
+  color: #16392f;
+}
+.hero h1 span { color: var(--green); }
+.hero-lead {
+  max-width: 560px;
+  color: #5b6d64;
+  font-size: 16.5px;
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5f7168;
+  font-size: 12.5px;
+  margin-top: 28px;
+}
+.note-icon {
+  background: #d8eee4;
+  color: var(--green);
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hero-visual {
+  height: 410px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.visual-orbit {
+  position: absolute;
+  border: 1px solid rgba(8, 122, 85, 0.14);
+  border-radius: 50%;
+}
+.orbit-one { width: 400px; height: 400px; }
+.orbit-two { width: 320px; height: 320px; border-style: dashed; animation: slowSpin 38s linear infinite; }
+.main-visual-card {
+  width: min(410px, 92%);
+  height: 315px;
+  background: #fff;
+  border: 1px solid #e2eee7;
+  border-radius: 24px;
+  box-shadow: 0 28px 75px rgba(34, 92, 68, 0.13);
+  padding: 22px;
+  position: relative;
+  z-index: 1;
+  animation: floatCard 6s ease-in-out infinite;
+}
+.visual-top, .visual-bottom { display: flex; justify-content: space-between; align-items: center; }
+.mini-brand {
+  width: 34px;
+  height: 34px;
+  background: var(--green);
+  border-radius: 10px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 13px Manrope;
+}
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  background: #eff8f3;
+  color: var(--green);
+  padding: 6px 11px;
+  border-radius: 20px;
+}
+.status-pill i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4db58d;
+  margin-right: 6px;
+}
+.visual-illustration {
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+  background: #edf7f1;
+  border-radius: 16px;
+  margin: 16px 0 14px;
+}
+.sun { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: #d4eb9d; right: 60px; top: 24px; }
+.hill { position: absolute; width: 290px; height: 135px; border-radius: 50% 50% 0 0; bottom: -70px; transform: rotate(-9deg); }
+.hill-back { background: #a8d8bd; left: -30px; }
+.hill-front { background: #55b68f; right: -30px; bottom: -82px; transform: rotate(10deg); }
+.person { position: absolute; bottom: 35px; width: 43px; height: 100px; }
+.person-a { left: 110px; }
+.person-b { left: 220px; transform: scale(0.84); transform-origin: bottom; }
+.person b { position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #e8b995; left: 9px; top: 0; }
+.person i { position: absolute; width: 43px; height: 68px; border-radius: 18px 18px 8px 8px; background: #087a55; top: 29px; }
+.person-b i { background: #f2b65e; }
+.plant { position: absolute; right: 34px; bottom: 30px; width: 20px; height: 40px; border-bottom: 3px solid #267b56; }
+.plant i { position: absolute; width: 15px; height: 8px; background: #2c986d; border-radius: 100% 0; transform: rotate(-30deg); top: 8px; }
+.plant i:nth-child(2) { top: 18px; left: 8px; transform: rotate(35deg); }
+.plant i:nth-child(3) { top: 28px; left: -4px; }
+.visual-bottom strong { display: block; font: 700 13.5px Manrope; }
+.visual-bottom small { display: block; color: #7b8982; font-size: 11px; margin-top: 3px; }
+.visual-arrow {
+  width: 34px;
+  height: 34px;
+  background: #eaf5ef;
+  color: var(--green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.visual-arrow:hover { background: var(--green); color: #fff; transform: scale(1.08); }
+.floating-chip {
+  position: absolute;
+  background: #fff;
+  padding: 11px 16px;
+  border-radius: 13px;
+  box-shadow: 0 14px 35px rgba(30, 70, 50, 0.12);
+  font-size: 11.5px;
+  font-weight: 700;
+  z-index: 2;
+}
+.floating-chip span { color: var(--green); margin-right: 6px; }
+.chip-top { top: 38px; right: 0; animation: floatChip 5s ease-in-out infinite; }
+.chip-bottom { bottom: 38px; left: 0; animation: floatChip 5s ease-in-out 2.5s infinite; }
+
+.trust-strip { border-bottom: 1px solid var(--line); background: var(--surface); }
+.trust-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 28px 0;
+}
+.trust-inner > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 28px;
+  border-right: 1px solid var(--line);
+}
+.trust-inner > div:first-child { padding-left: 0; }
+.trust-inner > div:last-child { border: 0; }
+.trust-inner strong { font: 800 22px Manrope; color: var(--green); white-space: nowrap; }
+.trust-inner span { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+.section { padding: 92px 0; }
+.section-muted { background: var(--soft); }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.section-heading h2, .about-grid h2 {
+  font: 800 34px/1.2 Manrope;
+  letter-spacing: -1.1px;
+  margin: 0 0 10px;
+  color: var(--green-deep);
+}
+.section-heading p, .about-grid > div > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.section-heading .eyebrow { margin-bottom: 10px; }
+.text-link {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--green);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.text-link span { font-size: 18px; transition: transform 0.2s ease; }
+.text-link:hover span { transform: translateX(4px); }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service-card {
+  text-align: left;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  cursor: pointer;
+  min-height: 165px;
+  transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth), border-color 0.25s ease;
+  color: var(--ink);
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: #a9d3bf;
+}
+.service-card:hover .card-arrow { transform: translate(3px, -3px); color: var(--green); }
+.service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+.green { background: #e1f3e9; color: #087a55; }
+.mint { background: #e1f5f2; color: #269b87; }
+.blue { background: #e9f0fb; color: #507cb6; }
+.orange { background: #fff0df; color: #c17c2e; }
+.lime { background: #eef5dc; color: #789c3d; }
+.violet { background: #f0eafb; color: #8768b8; }
+.service-card strong { display: block; font: 700 16px Manrope; margin-bottom: 6px; }
+.service-card small { color: var(--muted); font-size: 13px; line-height: 1.5; display: block; }
+.card-arrow {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  color: #8ca49a;
+  font-size: 18px;
+  transition: transform 0.25s var(--ease-smooth), color 0.2s ease;
+}
+
+.search-box {
+  height: 46px;
+  border: 1px solid #d5e2db;
+  background: var(--surface);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  min-width: 290px;
+  color: #82948a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-box:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--mint);
+}
+.search-box span { font-size: 20px; }
+.search-box input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 10px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+.search-box button {
+  border: 0;
+  background: transparent;
+  color: #91a198;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.announcement-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 20px;
+}
+.announcement {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+}
+.announcement:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.article-art {
+  height: 175px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+.article-art > span { font-size: 10px; letter-spacing: 0.15em; font-weight: 800; opacity: 0.85; }
+.article-art > b { font: 800 22px/1.15 Manrope; letter-spacing: -0.5px; position: relative; z-index: 1; }
+.art-leaf { background: linear-gradient(135deg, #0b7553, #70bd91); }
+.art-leaf:after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  right: -55px;
+  top: 10px;
+  box-shadow: 0 0 0 18px #ffffff10, 0 0 0 38px #ffffff0a;
+}
+.art-leaf i { position: absolute; right: 44px; bottom: 28px; font-size: 52px; color: #c6e7a4; }
+.art-calendar { background: linear-gradient(135deg, #385f78, #81a9b5); }
+.calendar-mark {
+  position: absolute;
+  right: 25px;
+  bottom: 20px;
+  background: #fff;
+  color: #41687a;
+  width: 64px;
+  height: 68px;
+  border-radius: 10px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 800 23px Manrope;
+  box-shadow: 0 8px 25px #163b4b33;
+}
+.calendar-mark small { font: 700 9.5px 'DM Sans'; letter-spacing: 0.1em; }
+.art-community { background: linear-gradient(135deg, #b57d4a, #e2b36c); }
+.community-symbol { position: absolute; right: 25px; bottom: -18px; font-size: 112px; color: #ffffff55; }
+.article-content { padding: 20px 22px 22px; }
+.article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #84938b;
+}
+.tag {
+  background: #e4f4eb;
+  color: var(--green);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 10.5px;
+}
+.tag-blue { background: #e8f0f7; color: #547e9d; }
+.tag-orange { background: #fff0df; color: #b47a35; }
+.article-content h3 { font: 700 17px Manrope; margin: 14px 0 8px; }
+.article-content p { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 15px; }
+.read-more {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.read-more span { font-size: 16px; transition: transform 0.2s ease; }
+.read-more:hover span { transform: translateX(4px); }
+.empty-state { text-align: center; color: var(--muted); font-size: 14px; padding: 30px; }
+.hidden { display: none !important; }
+
+.complaint-panel {
+  background: linear-gradient(115deg, #0b6248, #087a55);
+  border-radius: 26px;
+  padding: 56px 64px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+}
+.complaint-panel:after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  right: -120px;
+  top: -260px;
+  box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06;
+}
+.eyebrow-light { color: #bce4d0; }
+.complaint-copy h2 { font: 800 40px/1.14 Manrope; letter-spacing: -1.3px; margin: 0 0 16px; }
+.complaint-copy p { color: #d8ede2; font-size: 14.5px; max-width: 480px; line-height: 1.8; margin-bottom: 28px; }
+.complaint-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.complaint-art { height: 220px; display: grid; place-items: center; position: relative; }
+.message-card {
+  background: #fff;
+  border-radius: 18px;
+  width: 240px;
+  height: 155px;
+  box-shadow: 0 22px 55px #063f2d55;
+  padding: 24px;
+  z-index: 1;
+  transform: rotate(4deg);
+  transition: transform 0.35s var(--ease-smooth);
+}
+.complaint-panel:hover .message-card { transform: rotate(1deg) translateY(-4px); }
+.message-line { display: block; height: 8px; border-radius: 10px; background: #e7eee9; margin-bottom: 12px; width: 100%; }
+.message-line.short { width: 50%; background: #c9e9d9; }
+.message-line.medium { width: 75%; }
+.message-footer {
+  border-top: 1px solid #edf0ed;
+  margin-top: 22px;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #62766a;
+  font-size: 11px;
+}
+.message-footer span { width: 20px; height: 20px; border-radius: 50%; background: #d8efe2; }
+.bubble {
+  position: absolute;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #fff;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 12px 25px #063f2d44;
+}
+.bubble-one { left: 24px; top: 15px; }
+.bubble-two { right: 28px; bottom: 12px; background: #d5eddf; }
+.art-circle { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: #ffffff14; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 90px;
+  align-items: start;
+}
+.about-grid > div:first-child { position: sticky; top: 120px; }
+.about-grid > div > p { line-height: 1.8; max-width: 380px; margin-bottom: 24px; }
+.steps { border-top: 1px solid var(--line); }
+.step { display: flex; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.step > span { font: 800 14px Manrope; color: #54a883; padding-top: 2px; }
+.step strong { font: 700 16px Manrope; }
+.step p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
+
+.centered { display: block; text-align: center; }
+.centered .eyebrow { justify-content: center; }
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 38px; }
+.value-item {
+  padding: 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s ease;
+}
+.value-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.value-item > span { font: 800 13px Manrope; color: #59a680; }
+.value-item h3 { font: 700 16px Manrope; margin: 16px 0 8px; }
+.value-item p { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 0; }
+.five-s {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 52px;
+  padding: 28px 32px;
+  background: #eaf5ef;
+  border-radius: 18px;
+}
+.five-s .eyebrow { margin-bottom: 6px; }
+.five-s h3 { font: 800 20px Manrope; margin: 0; color: var(--green-deep); }
+.five-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.five-list span {
+  background: #fff;
+  color: var(--green);
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(8, 122, 85, 0.06);
+}
+
+.site-footer { background: #12382d; color: #dce9e2; padding: 60px 0 0; }
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 48px;
+  padding-bottom: 46px;
+}
+.brand-footer { color: #fff; }
+.brand-mark-small {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #b9e4cd;
+  font: 800 14px Manrope;
+}
+.brand-footer .brand-name { color: #fff; }
+.brand-footer .brand-name > span { color: #83d0aa; }
+.brand-footer .brand-name small { color: #a6c0b2; }
+.footer-brand > p { font-size: 13px; color: #a9c0b4; max-width: 300px; line-height: 1.8; margin-top: 18px; }
+.footer-main h4 { font: 700 14px Manrope; color: #fff; margin: 4px 0 18px; }
+.footer-main > div:not(:first-child) { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-main > div > a, .footer-main > div > p { font-size: 12.5px; color: #b2c8bc; margin: 0 0 12px; }
+.footer-main a:hover { color: #fff; }
+.footer-main .muted-text { color: #79998a; }
+.footer-bottom {
+  border-top: 1px solid #ffffff1d;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  color: #91ac9e;
+  font-size: 11.5px;
+}
+
+.assistant-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 35;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 10px 35px #153f2b28;
+  border-radius: 30px;
+  padding: 11px 18px 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--green);
+  font-size: 12.5px;
+  transition: transform 0.25s var(--ease-smooth);
+}
+.assistant-fab:hover { transform: translateY(-3px); }
+.assistant-fab span {
+  width: 30px;
+  height: 30px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.assistant-fab b { font-weight: 800; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 36, 27, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 34px;
+  position: relative;
+  box-shadow: 0 28px 90px #061d1466;
+  color: var(--ink);
+  animation: modalPop 0.28s var(--ease-smooth);
+}
+.modal-wide { width: min(640px, 100%); }
+.modal-dashboard { width: min(760px, 100%); }
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  border: 0;
+  background: var(--soft);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.modal-close:hover { background: var(--mint); color: var(--green); transform: rotate(90deg); }
+.modal-brand {
+  width: 40px;
+  height: 40px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font: 800 14px Manrope;
+  margin-bottom: 18px;
+}
+.modal h2 { font: 800 26px Manrope; letter-spacing: -0.7px; margin: 0 0 8px; color: var(--green-deep); }
+.modal-intro { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 20px; }
+.auth-tabs { display: flex; border-bottom: 1px solid var(--line); gap: 24px; margin-bottom: 20px; }
+.auth-tab {
+  background: transparent;
+  border: 0;
+  padding: 10px 0;
+  color: #8a9991;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.auth-tab.active { color: var(--green); border-color: var(--green); }
+
+form label { display: block; font-size: 12px; color: #4a5c53; font-weight: 700; margin-bottom: 15px; }
+form input:not([type=checkbox]), form textarea, form select {
+  display: block;
+  width: 100%;
+  border: 1px solid #d5e2db;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 6px;
+  outline: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+form input:focus, form textarea:focus, form select:focus {
+  border-color: #5eb18a;
+  box-shadow: 0 0 0 3px #dff3eb;
+}
+form textarea { resize: vertical; }
+.demo-hint { font-size: 11px; color: #89988f; text-align: center; margin: 16px 0 0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.full-field { grid-column: 1 / -1; }
+.checkbox-label { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: 12.5px; cursor: pointer; }
+.checkbox-label input { accent-color: var(--green); width: 16px; height: 16px; }
+.track-result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--mint-2);
+  font-size: 13px;
+  color: var(--green-deep);
+  line-height: 1.75;
+}
+.info-body { font-size: 13.5px; color: var(--muted); line-height: 1.8; padding: 6px 0 22px; }
+.info-body ul { padding-left: 20px; margin: 10px 0 0; }
+.info-body li { margin-bottom: 6px; }
+.modal-footer-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+.dashboard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap; }
+.dashboard-head p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+.dash-head-actions { display: flex; gap: 8px; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 26px; }
+.dashboard-stats > div { background: var(--soft); padding: 18px; border-radius: 14px; }
+.dashboard-stats strong { display: block; font: 800 25px Manrope; color: var(--green); }
+.dashboard-stats span { font-size: 11.5px; color: var(--muted); }
+.dash-section-title { font: 700 15px Manrope; margin-bottom: 12px; }
+.dashboard-reports { display: grid; gap: 10px; }
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+}
+.report-row strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.report-row small { color: var(--muted); display: block; }
+.report-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.report-status {
+  background: #fff2dd;
+  color: #a66d20;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.report-status.done { background: #e3f4e9; color: var(--green); }
+.mini-action-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mini-action-btn:hover { background: var(--mint); color: var(--green); }
+.profile-note { background: var(--mint-2); padding: 13px 15px; border-radius: 10px; color: #547063; font-size: 11.5px; margin-top: 20px; }
+
+.chat-panel {
+  position: fixed;
+  right: 28px;
+  bottom: 86px;
+  width: min(370px, calc(100% - 32px));
+  height: 470px;
+  max-height: calc(100vh - 115px);
+  z-index: 50;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 22px 70px #0c2d1f42;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalPop 0.25s var(--ease-smooth);
+}
+.chat-head { display: flex; align-items: center; gap: 11px; background: var(--green); color: #fff; padding: 15px; }
+.chat-avatar { width: 34px; height: 34px; border-radius: 10px; background: #ffffff24; display: grid; place-items: center; }
+.chat-head strong { font-size: 13.5px; display: block; }
+.chat-head small { font-size: 11px; color: #c8e5d7; }
+.chat-head button { margin-left: auto; border: 0; background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.chat-messages { padding: 16px; overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+.bot-message, .user-message { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 12.5px; line-height: 1.65; }
+.bot-message { background: var(--soft); align-self: flex-start; color: var(--ink); border-bottom-left-radius: 4px; }
+.user-message { background: var(--green); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.quick-questions {
+  padding: 0 14px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.quick-questions::-webkit-scrollbar { display: none; }
+.quick-questions button {
+  border: 1px solid #d9e9df;
+  background: var(--mint-2);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chat-input { border-top: 1px solid var(--line); padding: 11px; display: flex; gap: 8px; }
+.chat-input input:not([type=checkbox]) { margin: 0; border: 0; background: var(--soft); padding: 11px 13px; font-size: 13px; }
+.chat-input button { border: 0; background: var(--green); color: #fff; border-radius: 10px; width: 42px; cursor: pointer; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #163d30;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-smooth);
+  box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(-0.5deg) translateY(-8px); }
+}
+@keyframes floatChip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 4px #dff3eb; }
+  50% { box-shadow: 0 0 0 8px rgba(223, 243, 235, 0.35); }
+}
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+body.dark {
+  --ink: #e6eee9;
+  --muted: #a5b5ac;
+  --line: #2c453a;
+  --surface: #172b22;
+  --soft: #1d3529;
+  --mint-2: #203d30;
+  --green-deep: #d8eee1;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+}
+body.dark .site-header { background: rgba(23, 43, 34, 0.92); }
+body.dark .hero { background: linear-gradient(110deg, #1b382b, #1c3026); }
+body.dark .hero h1 { color: #e5f2e9; }
+body.dark .hero-lead, body.dark .hero-note { color: #b2c4b9; }
+body.dark .main-visual-card, body.dark .announcement, body.dark .service-card, body.dark .value-item {
+  background: #20382c;
+  border-color: #304b3d;
+}
+body.dark .visual-illustration { background: #294638; }
+body.dark .section-muted { background: #14271f; }
+body.dark .complaint-panel { background: linear-gradient(115deg, #06432f, #087a55); }
+body.dark .five-s { background: #203d30; }
+body.dark .five-list span { background: #2a4938; color: #bfe6d0; }
+body.dark .search-box { background: #20382c; border-color: #304b3d; }
+body.dark .modal { background: #172b22; }
+body.dark form input:not([type=checkbox]), body.dark form textarea, body.dark form select { border-color: #355243; }
+body.dark .modal-close { background: #294638; }
+body.dark .report-row { border-color: #355243; }
+body.dark .assistant-fab { background: #20382c; color: #bce4d0; border-color: #355243; }
+body.dark .floating-chip { background: #20382c; color: #e6eee9; }
+
+@media (max-width: 960px) {
+  .container { width: calc(100% - 40px); }
+  .main-nav { gap: 18px; }
+  .nav-link { font-size: 13px; }
+  .hero-grid { gap: 28px; }
+  .hero h1 { font-size: 42px; }
+  .about-grid { gap: 45px; }
+  .footer-main { gap: 28px; }
+  .trust-inner > div { padding-left: 16px; }
+}
+
+@media (max-width: 768px) {
+  .container { width: calc(100% - 28px); }
+  .top-inner { font-size: 10.5px; }
+  .site-header { height: 72px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-name { font-size: 19px; }
+  .menu-toggle { display: grid; margin-left: auto; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 71px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    padding: 14px 20px 20px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px rgba(18, 56, 45, 0.14);
+    flex-direction: column;
+    gap: 2px;
+  }
+  .main-nav.open { display: flex; }
+  .nav-link { padding: 13px 6px; font-size: 15px; border-bottom: 1px solid var(--line); }
+  .nav-link:last-child { border-bottom: 0; }
+  .nav-link:after { display: none; }
+  .nav-actions { gap: 7px; }
+  .nav-actions .btn { padding: 9px 12px; font-size: 12px; }
+  .icon-btn { width: 36px; height: 36px; }
+
+  .hero { padding: 52px 0 42px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero h1 { font-size: 36px; letter-spacing: -1.4px; }
+  .hero-lead { font-size: 15px; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-visual { height: 340px; }
+  .main-visual-card { width: 100%; max-width: 380px; height: 285px; }
+  .visual-illustration { height: 160px; }
+  .orbit-one { width: 310px; height: 310px; }
+  .orbit-two { width: 250px; height: 250px; }
+  .chip-top { right: 4px; top: 14px; }
+  .chip-bottom { left: 4px; bottom: 14px; }
+
+  .trust-inner { grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px 0; }
+  .trust-inner > div { border: 0; padding: 0 !important; }
+
+  .section { padding: 64px 0; }
+  .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 26px; }
+  .section-heading h2, .about-grid h2 { font-size: 28px; }
+  .section-heading p { font-size: 14px; }
+
+  .service-grid { grid-template-columns: 1fr; gap: 12px; }
+  .service-card { padding: 20px; min-height: auto; display: flex; align-items: center; gap: 16px; }
+  .service-icon { margin-bottom: 0; flex-shrink: 0; }
+  .service-card strong { font-size: 15px; }
+  .service-card small { font-size: 12.5px; }
+
+  .announcement-grid { grid-template-columns: 1fr; gap: 16px; }
+  .article-art { height: 150px; }
+  .search-box { width: 100%; }
+
+  .complaint-panel { padding: 36px 24px; grid-template-columns: 1fr; gap: 24px; }
+  .complaint-copy h2 { font-size: 31px; }
+  .complaint-actions .btn { width: 100%; }
+  .complaint-art { height: 180px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-grid > div:first-child { position: static; }
+  .values-grid { grid-template-columns: 1fr; gap: 12px; }
+  .five-s { align-items: flex-start; flex-direction: column; margin-top: 32px; padding: 22px; }
+
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { gap: 10px; flex-direction: column; text-align: center; }
+
+  .assistant-fab { right: 16px; bottom: 16px; }
+  .chat-panel { right: 14px; left: 14px; width: auto; bottom: 76px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-field { grid-column: auto; }
+  .modal { padding: 26px 20px; }
+  .report-row { flex-direction: column; align-items: flex-start; }
+  .dashboard-stats { gap: 8px; }
+  .dashboard-stats > div { padding: 12px; }
+  .dashboard-stats strong { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="container top-inner">
+      <span>Portal informasi &amp; pelayanan masyarakat</span>
+      <span id="todayLabel"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="SapaWarga beranda">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Logo SapaWarga">
+          <path d="M8 25c0-8.2 6.5-14.8 14.6-14.8 4.4 0 8.3 1.9 11 5.1" fill="none" stroke="#087a55" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M40 23c0 8.2-6.5 14.8-14.6 14.8-4.4 0-8.3-1.9-11-5.1" fill="none" stroke="#55b99a" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="17.5" cy="21" r="4.2" fill="#087a55"/><circle cx="30.5" cy="27" r="4.2" fill="#55b99a"/>
+          <path d="M11 35c1.8-4.4 5.1-6.5 9.1-6.5M27.9 19.5c3.8 0 6.5 1.8 8.1 5" fill="none" stroke="#087a55" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Sapa<span>Warga</span><small>Melayani dengan Hati</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#beranda" class="nav-link active" data-section="beranda">Beranda</a>
+        <a href="#layanan" class="nav-link" data-section="layanan">Layanan</a>
+        <a href="#informasi" class="nav-link" data-section="informasi">Informasi</a>
+        <a href="#pengaduan" class="nav-link" data-section="pengaduan">Pengaduan</a>
+        <a href="#tentang" class="nav-link" data-section="tentang">Tentang</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti tema" title="Ganti mode terang/gelap">☾</button>
+        <button class="btn btn-outline btn-small" id="loginOpen">Masuk</button>
+        <button class="btn btn-primary btn-small" id="registerOpen">Daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Layanan masyarakat berbasis digital</div>
+          <h1>Melayani dengan Hati,<br><span>Merawat Lingkungan</span> Bersama.</h1>
+          <p class="hero-lead">Satu pintu digital yang lega, cepat, dan transparan untuk mencari informasi layanan, menyampaikan aspirasi, dan memantau pengaduan warga.</p>
+          <div class="hero-actions">
+            <a href="#layanan" class="btn btn-primary btn-large">Jelajahi Layanan <span>→</span></a>
+            <a href="#informasi" class="btn btn-soft btn-large">Cari Informasi</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">✓</span> Informasi lebih mudah diakses dari laptop maupun ponsel.</div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-card main-visual-card">
+            <div class="visual-top">
+              <span class="mini-brand">SW</span>
+              <span class="status-pill"><i></i> Portal warga aktif</span>
+            </div>
+            <div class="visual-illustration">
+              <div class="sun"></div>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-front"></div>
+              <div class="person person-a"><b></b><i></i></div>
+              <div class="person person-b"><b></b><i></i></div>
+              <div class="plant"><i></i><i></i><i></i></div>
+            </div>
+            <div class="visual-bottom">
+              <div>
+                <strong>Ruang untuk semua warga</strong>
+                <small>Informasi • Layanan • Aspirasi</small>
+              </div>
+              <a href="#pengaduan" class="visual-arrow" aria-label="Menuju pengaduan">↗</a>
+            </div>
+          </div>
+          <div class="floating-chip chip-top"><span>✦</span> Mudah diakses</div>
+          <div class="floating-chip chip-bottom"><span>✓</span> Layanan transparan</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-inner reveal">
+        <div><strong>5S</strong><span>Senyum, Salam, Sapa,<br>Sopan, Santun</span></div>
+        <div><strong>1 Pintu</strong><span>Informasi layanan<br>lebih terarah</span></div>
+        <div><strong>24/7</strong><span>Akses informasi<br>secara online</span></div>
+        <div><strong>Warga</strong><span>Terhubung dengan<br>petugas layanan</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Akses kebutuhanmu</div>
+            <h2>Layanan untuk warga</h2>
+            <p>Klik kartu layanan untuk melihat alur, persyaratan, dan estimasi waktu pelayanan.</p>
+          </div>
+          <button type="button" class="text-link btn-link" id="allServicesBtn">Lihat panduan semua layanan <span>→</span></button>
+        </div>
+
+        <div class="service-grid" id="semua-layanan">
+          <button class="service-card reveal" data-service="Administrasi umum">
+            <span class="service-icon green">▤</span>
+            <strong>Administrasi umum</strong>
+            <small>Alur pengurusan surat keterangan &amp; legalisir</small>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card reveal" data-service="Surat pengantar">
+            <span class="service-icon mint">✉</span>
+            <strong>Surat pengantar</strong>
+            <small>Pengajuan pengantar RT/RW &amp; domisili</small>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card reveal" data-service="Kependudukan">
+            <span class="service-icon blue">♙</span>
+            <strong>Kependudukan</strong>
+            <small>Informasi KTP, Kartu Keluarga &amp; akta</small>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card reveal" data-service="Bantuan sosial">
+            <span class="service-icon orange">♡</span>
+            <strong>Bantuan sosial</strong>
+            <small>Cek kriteria &amp; jadwal penyaluran bantuan</small>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card reveal" data-service="Lingkungan">
+            <span class="service-icon lime">♧</span>
+            <strong>Lingkungan</strong>
+            <small>Kebersihan, bank sampah &amp; fasilitas umum</small>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card reveal" data-service="Konsultasi warga">
+            <span class="service-icon violet">☏</span>
+            <strong>Konsultasi warga</strong>
+            <small>Jadwal mediasi &amp; konsultasi pelayanan</small>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="informasi">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Terbaru dari wilayah</div>
+            <h2>Informasi publik</h2>
+            <p>Pengumuman, jadwal operasional, dan edukasi lingkungan untuk warga.</p>
+          </div>
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="infoSearch" type="search" placeholder="Cari informasi atau jadwal..." aria-label="Cari informasi">
+            <button id="searchClear" type="button" aria-label="Hapus pencarian" title="Bersihkan">×</button>
+          </div>
+        </div>
+
+        <div class="announcement-grid" id="announcementGrid">
+          <article class="announcement featured reveal">
+            <div class="article-art art-leaf">
+              <span>INFO WARGA</span>
+              <b>Informasi<br>terbuka,<br>pelayanan<br>terarah.</b>
+              <i>✦</i>
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span class="tag">Pengumuman</span>
+                <time>04 Desember 2026</time>
+              </div>
+              <h3>Pusat informasi SapaWarga</h3>
+              <p>Warga dapat menemukan informasi persyaratan, jadwal, dan alur pelayanan melalui portal digital ini kapan saja.</p>
+              <button class="read-more" data-info="Pusat informasi SapaWarga">Baca selengkapnya <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="announcement reveal">
+            <div class="article-art art-calendar">
+              <span>JADWAL</span>
+              <b>Pelayanan<br>masyarakat</b>
+              <div class="calendar-mark">04<br><small>DES</small></div>
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span class="tag tag-blue">Jadwal</span>
+                <time>Update Mingguan</time>
+              </div>
+              <h3>Periksa jadwal pelayanan</h3>
+              <p>Pastikan warga memeriksa jam operasional loket pelayanan sebelum datang ke kantor wilayah setempat.</p>
+              <button class="read-more" data-info="Periksa jadwal pelayanan">Baca selengkapnya <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="announcement reveal">
+            <div class="article-art art-community">
+              <span>LINGKUNGAN</span>
+              <b>Lingkungan<br>terawat,<br>warga nyaman.</b>
+              <div class="community-symbol">♧</div>
+            </div>
+            <div class="article-content">
+              <div class="article-meta">
+                <span class="tag tag-orange">Lingkungan</span>
+                <time>Gerakan Warga</time>
+              </div>
+              <h3>Ayo jaga lingkungan bersama</h3>
+              <p>Gunakan kanal pengaduan untuk melaporkan saluran tersumbat, lampu jalan padam, atau tumpukan sampah.</p>
+              <button class="read-more" data-info="Ayo jaga lingkungan bersama">Baca selengkapnya <span>→</span></button>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state hidden" id="noInfo">Informasi yang dicari belum ditemukan. Coba kata kunci lain seperti "jadwal" atau "lingkungan".</p>
+      </div>
+    </section>
+
+    <section class="section" id="pengaduan">
+      <div class="container">
+        <div class="complaint-panel reveal">
+          <div class="complaint-copy">
+            <div class="eyebrow eyebrow-light">Suara warga penting</div>
+            <h2>Ada yang perlu<br>disampaikan?</h2>
+            <p>Kirim pengaduan atau masukan agar dapat segera diteruskan ke petugas terkait. Gunakan mode demo untuk mencoba alur pembuatan tiket dan pelacakan.</p>
+            <div class="complaint-actions">
+              <button class="btn btn-white btn-large" id="complaintOpen">Buat Pengaduan <span>→</span></button>
+              <button class="btn btn-glass btn-large" id="trackOpen">Lacak Pengaduan</button>
+            </div>
+          </div>
+          <div class="complaint-art">
+            <div class="bubble bubble-one">“</div>
+            <div class="bubble bubble-two">✓</div>
+            <div class="message-card">
+              <span class="message-line short"></span>
+              <span class="message-line"></span>
+              <span class="message-line medium"></span>
+              <div class="message-footer"><span></span><b>Tiket Pengaduan Warga</b></div>
+            </div>
+            <div class="art-circle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="tentang">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="eyebrow">Cara kerja SapaWarga</div>
+          <h2>Empat langkah menuju kemudahan</h2>
+          <p>Proses layanan informasi masyarakat dirancang sederhana, cepat, dan transparan untuk semua kalangan.</p>
+          <a class="text-link" href="#layanan">Mulai dari layanan <span>→</span></a>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span>01</span><div><strong>Buka portal</strong><p>Akses layanan kapan saja melalui laptop maupun ponsel Anda.</p></div></div>
+          <div class="step reveal"><span>02</span><div><strong>Sampaikan kebutuhan</strong><p>Pilih layanan atau isi formulir pengaduan dengan jelas dan terarah.</p></div></div>
+          <div class="step reveal"><span>03</span><div><strong>Petugas memproses</strong><p>Tim menelaah dan menindaklanjuti laporan dengan teliti.</p></div></div>
+          <div class="step reveal"><span>04</span><div><strong>Warga menerima jawaban</strong><p>Perkembangan status dapat dipantau secara transparan lewat nomor tiket.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values-section">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow">Landasan pelayanan</div>
+          <h2>Empat pilar, satu harmoni</h2>
+          <p>Kolaborasi warga dan petugas untuk pelayanan yang lebih baik.</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-item reveal"><span>01</span><h3>Jejaring kerja</h3><p>Warga, petugas, dan pengurus RT/RW bergandeng tangan membangun pelayanan.</p></div>
+          <div class="value-item reveal"><span>02</span><h3>Pelayanan publik</h3><p>Informasi jelas, lengkap, dan sesuai kebutuhan setiap warga.</p></div>
+          <div class="value-item reveal"><span>03</span><h3>Sosial budaya</h3><p>Ramah, sopan, toleran, dan saling menghargai perbedaan.</p></div>
+          <div class="value-item reveal"><span>04</span><h3>Teknologi informasi</h3><p>Prototipe web responsif yang nyaman digunakan di berbagai perangkat.</p></div>
+        </div>
+        <div class="five-s reveal">
+          <div>
+            <div class="eyebrow">Budaya pelayanan</div>
+            <h3>Prinsip 5S SapaWarga</h3>
+          </div>
+          <div class="five-list">
+            <span>Senyum</span>
+            <span>Salam</span>
+            <span>Sapa</span>
+            <span>Sopan</span>
+            <span>Santun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#beranda">
+          <span class="brand-mark-small">SW</span>
+          <span class="brand-name">Sapa<span>Warga</span><small>Melayani dengan Hati</small></span>
+        </a>
+        <p>Sistem pelayanan informasi masyarakat berbasis digital untuk lingkungan yang lebih terawat dan responsif.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <a href="#layanan">Layanan warga</a>
+        <a href="#informasi">Informasi publik</a>
+        <a href="#pengaduan">Pengaduan warga</a>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <a href="#" id="faqFooter">Pertanyaan umum</a>
+        <a href="#" id="assistantFooter">Asisten virtual</a>
+        <a href="#tentang">Tentang SapaWarga</a>
+      </div>
+      <div>
+        <h4>Kontak simulasi</h4>
+        <p>Unit Pelayanan Masyarakat</p>
+        <p>Senin–Jumat, 08.00–15.00</p>
+        <p class="muted-text">Kontak resmi dapat ditambahkan saat implementasi.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 SapaWarga. Prototipe tugas sekolah.</span>
+      <span>Melayani dengan Hati, Merawat Lingkungan Bersama.</span>
+    </div>
+  </footer>
+
+  <button class="assistant-fab" id="assistantFab" aria-label="Buka asisten virtual">
+    <span>✦</span><b>Butuh bantuan?</b>
+  </button>
+
+  <!-- Modal Login/Register -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <button class="modal-close" data-close="authModal" aria-label="Tutup">×</button>
+      <div class="modal-brand">SW</div>
+      <div class="eyebrow">Akun warga · mode demo</div>
+      <h2 id="authTitle">Selamat datang</h2>
+      <p class="modal-intro">Masuk atau buat akun demo untuk mengakses Dashboard Warga dan riwayat pengaduan.</p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth="login">Masuk</button>
+        <button type="button" class="auth-tab" data-auth="register">Daftar</button>
+      </div>
+      <form id="authForm">
+        <label id="authNameWrap">Nama warga<input id="authName" type="text" placeholder="Contoh: Raka Pratama"></label>
+        <label>Email atau nomor HP<input id="authContact" type="text" placeholder="raka@email.test" required></label>
+        <label>Kata sandi demo<input id="authPassword" type="password" placeholder="Minimal 4 karakter" minlength="4" required></label>
+        <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Masuk ke akun demo</button>
+      </form>
+      <p class="demo-hint">Simulasi lokal · Gunakan data contoh, bukan data pribadi asli.</p>
+    </div>
+  </div>
+
+  <!-- Modal Form Pengaduan -->
+  <div class="modal-backdrop hidden" id="complaintModal" role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="complaintModal" aria-label="Tutup">×</button>
+      <div class="eyebrow">Sampaikan aspirasi</div>
+      <h2 id="complaintTitle">Buat pengaduan</h2>
+      <p class="modal-intro">Isi data simulasi berikut untuk mendapatkan nomor tiket pelacakan.</p>
+      <form id="complaintForm" class="form-grid">
+        <label>Nama pelapor<input id="reporterName" required placeholder="Nama contoh"></label>
+        <label>Kategori
+          <select id="reportCategory">
+            <option>Lingkungan</option>
+            <option>Fasilitas umum</option>
+            <option>Administrasi</option>
+            <option>Pelayanan</option>
+            <option>Lainnya</option>
+          </select>
+        </label>
+        <label class="full-field">Lokasi kejadian<input id="reportLocation" required placeholder="Contoh: Jalan Melati, RT 02"></label>
+        <label class="full-field">Isi pengaduan<textarea id="reportText" rows="4" required placeholder="Jelaskan kebutuhan atau kejadian secara singkat..."></textarea></label>
+        <label class="full-field checkbox-label"><input type="checkbox" id="anonymousReport"> Kirim sebagai laporan anonim (identitas tidak ditampilkan)</label>
+        <button class="btn btn-primary full-field" type="submit">Kirim pengaduan demo →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lacak -->
+  <div class="modal-backdrop hidden" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <div class="modal">
+      <button class="modal-close" data-close="trackModal" aria-label="Tutup">×</button>
+      <div class="eyebrow">Pantau perkembangan</div>
+      <h2 id="trackTitle">Lacak pengaduan</h2>
+      <p class="modal-intro">Masukkan nomor tiket yang didapat setelah mengirim laporan, atau coba <b>SW-2026-1042</b>.</p>
+      <form id="trackForm">
+        <label>Nomor tiket<input id="ticketInput" placeholder="Contoh: SW-2026-1042" required></label>
+        <button class="btn btn-primary btn-block" type="submit">Lacak status</button>
+      </form>
+      <div id="trackResult" class="track-result hidden"></div>
+    </div>
+  </div>
+
+  <!-- Modal Info/Service -->
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="infoModal" aria-label="Tutup">×</button>
+      <div class="eyebrow" id="infoEyebrow">Informasi SapaWarga</div>
+      <h2 id="infoTitle">Informasi layanan</h2>
+      <div id="infoBody" class="info-body"></div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-soft" id="infoActionComplaint">Buat Pengaduan Terkait</button>
+        <button type="button" class="btn btn-primary" data-close="infoModal">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="modal-backdrop hidden" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+    <div class="modal modal-dashboard">
+      <button class="modal-close" data-close="dashboardModal" aria-label="Tutup">×</button>
+      <div class="dashboard-head">
+        <div>
+          <div class="eyebrow">Ruang warga · demo</div>
+          <h2 id="dashboardTitle">Dashboard warga</h2>
+          <p id="dashboardWelcome"></p>
+        </div>
+        <div class="dash-head-actions">
+          <button type="button" class="btn btn-primary btn-small" id="dashNewComplaint">+ Pengaduan</button>
+          <button type="button" class="btn btn-outline btn-small" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+      <div class="dashboard-stats">
+        <div><strong id="dashTotal">0</strong><span>Total pengaduan</span></div>
+        <div><strong id="dashProcess">0</strong><span>Diproses</span></div>
+        <div><strong id="dashDone">0</strong><span>Selesai</span></div>
+      </div>
+      <h3 class="dash-section-title">Riwayat pengaduan kamu</h3>
+      <div id="dashboardReports" class="dashboard-reports"></div>
+      <div class="profile-note">Tip demo: Klik tombol "Tandai Selesai" pada riwayat untuk mensimulasikan pembaruan status dari petugas.</div>
+    </div>
+  </div>
+
+  <!-- Asisten Virtual -->
+  <div class="chat-panel hidden" id="chatPanel" aria-label="Asisten virtual">
+    <div class="chat-head">
+      <div class="chat-avatar">✦</div>
+      <div>
+        <strong>Asisten SapaWarga</strong>
+        <small>Jawaban cepat · demo</small>
+      </div>
+      <button id="chatClose" aria-label="Tutup chat">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="bot-message">Halo! Ada yang bisa dibantu? Kamu bisa tanya tentang layanan, jadwal operasional, pengaduan, atau cara melacak tiket.</div>
+    </div>
+    <div class="quick-questions">
+      <button type="button" data-question="Bagaimana cara membuat pengaduan?">Cara mengadu</button>
+      <button type="button" data-question="Apa saja layanan yang tersedia?">Jenis layanan</button>
+      <button type="button" data-question="Bagaimana cara melacak status tiket?">Lacak tiket</button>
+    </div>
+    <form id="chatForm" class="chat-input">
+      <input id="chatInput" placeholder="Tulis pertanyaan..." aria-label="Tulis pertanyaan">
+      <button type="submit" aria-label="Kirim pesan">➤</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem('sw_' + key);
+      if (v !== null) return JSON.parse(v);
+    } catch {}
+    try {
+      const v = sessionStorage.getItem('sw_' + key);
+      if (v !== null) return JSON.parse(v);
+    } catch {}
+    return (window.__swMemory && key in window.__swMemory) ? window.__swMemory[key] : fallback;
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem('sw_' + key, JSON.stringify(value));
+    } catch {
+      try {
+        sessionStorage.setItem('sw_' + key, JSON.stringify(value));
+      } catch {
+        window.__swMemory = window.__swMemory || {};
+        window.__swMemory[key] = value;
+      }
+    }
+  }
+};
+
+let authMode = 'login';
+let currentUser = store.get('user', null);
+let reports = store.get('reports', []);
+let lastOpenedTopic = '';
+let toastTimer;
+
+const detailContent = {
+  'Administrasi umum': {
+    eyebrow: 'Layanan Administrasi',
+    html: `<p>Layanan pengurusan surat keterangan umum, surat keterangan usaha mikro, dan legalisir dokumen tingkat kelurahan/desa.</p>
+           <ul>
+             <li><b>Persyaratan:</b> Fotokopi KTP, Kartu Keluarga, dan pengantar RT/RW setempat.</li>
+             <li><b>Estimasi waktu:</b> 1 hari kerja (dokumen lengkap).</li>
+             <li><b>Biaya:</b> Gratis / Rp 0.</li>
+           </ul>`
+  },
+  'Surat pengantar': {
+    eyebrow: 'Layanan Surat Pengantar',
+    html: `<p>Pengajuan surat pengantar resmi untuk keperluan domisili, pernikahan, pembuatan SKCK, maupun perizinan kegiatan warga.</p>
+           <ul>
+             <li><b>Persyaratan:</b> Identitas diri (KTP/KK) dan formulir permohonan warga.</li>
+             <li><b>Alur:</b> Pengajuan di portal → Verifikasi pengurus RT/RW → Penerbitan surat.</li>
+           </ul>`
+  },
+  'Kependudukan': {
+    eyebrow: 'Layanan Kependudukan',
+    html: `<p>Panduan pengurusan perubahan data Kartu Keluarga (KK), perekaman KTP elektronik, akta kelahiran, dan surat pindah datang.</p>
+           <ul>
+             <li><b>Persyaratan:</b> Dokumen pendukung perubahan data (buku nikah, ijazah, atau surat keterangan lahir).</li>
+             <li><b>Catatan:</b> Pastikan nomor NIK sudah terdaftar aktif di Dukcapil.</li>
+           </ul>`
+  },
+  'Bantuan sosial': {
+    eyebrow: 'Informasi Bantuan Sosial',
+    html: `<p>Informasi transparansi penyaluran bantuan sosial reguler, bantuan pangan, serta pendataan warga rentan di lingkungan wilayah.</p>
+           <ul>
+             <li><b>Cara cek:</b> Bawa KTP asli ke loket pelayanan sosial atau konsultasikan melalui kanal pengaduan jika terjadi kendala data.</li>
+           </ul>`
+  },
+  'Lingkungan': {
+    eyebrow: 'Kebersihan & Fasilitas Umum',
+    html: `<p>Koordinasi jadwal pengangkutan sampah, pengelolaan bank sampah warga, kerja bakti, serta perbaikan fasilitas umum lingkungan.</p>
+           <ul>
+             <li><b>Pelaporan cepat:</b> Gunakan tombol <i>Buat Pengaduan Terkait</i> di bawah jika menemukan saluran air tersumbat atau lampu jalan mati.</li>
+           </ul>`
+  },
+  'Konsultasi warga': {
+    eyebrow: 'Ruang Konsultasi',
+    html: `<p>Layanan konsultasi langsung maupun daring bersama petugas pelayanan masyarakat untuk membantu warga memahami prosedur administrasi.</p>
+           <ul>
+             <li><b>Jadwal sesi:</b> Senin–Jumat, pukul 09.00–14.00 WIB.</li>
+           </ul>`
+  },
+  'Panduan semua layanan': {
+    eyebrow: 'Direktori Layanan SapaWarga',
+    html: `<p>Seluruh layanan SapaWarga dirancang dengan prinsip <b>5S (Senyum, Salam, Sapa, Sopan, Santun)</b> tanpa pungutan liar.</p>
+           <ul>
+             <li><b>1. Administrasi &amp; Surat Pengantar:</b> Siapkan KTP &amp; KK untuk mempercepat verifikasi.</li>
+             <li><b>2. Kependudukan &amp; Bansos:</b> Pendampingan pengisian formulir tersedia di loket.</li>
+             <li><b>3. Lingkungan &amp; Pengaduan:</b> Pantau tindak lanjut laporan melalui nomor tiket.</li>
+           </ul>`
+  },
+  'Pusat informasi SapaWarga': {
+    eyebrow: 'Pengumuman Resmi · 04 Des 2026',
+    html: `<p>Portal digital SapaWarga kini hadir dengan tampilan yang lebih luas dan mudah diakses baik melalui layar laptop maupun ponsel pintar.</p>
+           <p>Warga dapat memeriksa syarat pengurusan surat dari rumah sebelum datang ke kantor pelayanan, sehingga menghemat waktu antrean.</p>`
+  },
+  'Periksa jadwal pelayanan': {
+    eyebrow: 'Jadwal Operasional',
+    html: `<p>Berikut adalah contoh jadwal operasional loket pelayanan masyarakat:</p>
+           <ul>
+             <li><b>Senin – Kamis:</b> 08.00 – 15.00 WIB (Istirahat 12.00 – 13.00)</li>
+             <li><b>Jumat:</b> 08.00 – 14.30 WIB (Istirahat 11.30 – 13.00)</li>
+             <li><b>Sabtu &amp; Minggu:</b> Tutup (Akses informasi &amp; pengaduan online tetap buka 24/7).</li>
+           </ul>`
+  },
+  'Ayo jaga lingkungan bersama': {
+    eyebrow: 'Gerakan Peduli Lingkungan',
+    html: `<p>Kebersihan dan kenyamanan lingkungan adalah tanggung jawab bersama seluruh warga.</p>
+           <p>Jika Anda melihat tumpukan sampah liar, drainase tersumbat menjelang musim hujan, atau fasilitas taman yang rusak, segera kirimkan laporan disertai lokasi detail agar petugas dapat segera menindaklanjuti.</p>`
+  }
+};
+
+function toast(message) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function openModal(id) {
+  $('#' + id).classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  $('#' + id).classList.add('hidden');
+  if (!$$('.modal-backdrop:not(.hidden)').length) {
+    document.body.style.overflow = '';
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function syncAuthUI() {
+  const loginBtn = $('#loginOpen');
+  const registerBtn = $('#registerOpen');
+  if (currentUser) {
+    loginBtn.textContent = `Akun (${currentUser.name.split(' ')[0]})`;
+    registerBtn.classList.add('hidden');
+  } else {
+    loginBtn.textContent = 'Masuk';
+    registerBtn.classList.remove('hidden');
+  }
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  $$('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.auth === mode));
+  $('#authTitle').textContent = mode === 'login' ? 'Selamat datang kembali' : 'Buat akun warga baru';
+  $('#authSubmit').textContent = mode === 'login' ? 'Masuk ke akun demo' : 'Daftar & masuk';
+  $('#authNameWrap').classList.toggle('hidden', mode === 'login');
+  $('#authName').required = (mode === 'register');
+}
+
+function showDashboard() {
+  closeModal('authModal');
+  $('#dashboardWelcome').textContent = `Halo, ${currentUser.name} (${currentUser.contact}). Kelola pengaduan demo kamu di sini.`;
+  const mine = reports.filter(r => r.owner === currentUser.contact);
+  $('#dashTotal').textContent = mine.length;
+  $('#dashProcess').textContent = mine.filter(r => r.status === 'Diproses').length;
+  $('#dashDone').textContent = mine.filter(r => r.status === 'Selesai').length;
+
+  $('#dashboardReports').innerHTML = mine.length
+    ? mine.map(r => `
+      <div class="report-row">
+        <div>
+          <strong>${escapeHtml(r.category)} · ${r.ticket}</strong>
+          <small>${escapeHtml(r.location)} — ${escapeHtml(r.text.slice(0, 80))}${r.text.length > 80 ? '…' : ''}</small>
+        </div>
+        <div class="report-actions">
+          <span class="report-status ${r.status === 'Selesai' ? 'done' : ''}">${r.status}</span>
+          ${r.status !== 'Selesai' ? `<button type="button" class="mini-action-btn" data-complete="${r.ticket}">Tandai Selesai</button>` : ''}
+          <button type="button" class="mini-action-btn" data-delete="${r.ticket}" title="Hapus">Hapus</button>
+        </div>
+      </div>`).join('')
+    : '<p class="modal-intro">Belum ada pengaduan di akun ini. Klik tombol <b>+ Pengaduan</b> di atas untuk membuat laporan pertama kamu.</p>';
+
+  openModal('dashboardModal');
+}
+
+function requireLogin(next) {
+  if (!currentUser) {
+    setAuthMode('login');
+    openModal('authModal');
+    toast('Silakan masuk atau daftar akun demo terlebih dahulu.');
+    return false;
+  }
+  if (next) next();
+  return true;
+}
+
+function openInfo(title) {
+  lastOpenedTopic = title;
+  const data = detailContent[title] || {
+    eyebrow: 'Informasi SapaWarga',
+    html: '<p>Rincian informasi layanan ini tersedia di kantor pelayanan setempat maupun melalui asisten virtual SapaWarga.</p>'
+  };
+  $('#infoEyebrow').textContent = data.eyebrow;
+  $('#infoTitle').textContent = title;
+  $('#infoBody').innerHTML = data.html;
+  openModal('infoModal');
+}
+
+function submitComplaint(e) {
+  e.preventDefault();
+  if (!currentUser) {
+    toast('Silakan masuk dengan akun demo terlebih dahulu.');
+    closeModal('complaintModal');
+    openModal('authModal');
+    return;
+  }
+  const n = reports.length + 1043;
+  const ticket = `SW-2026-${n}`;
+  const report = {
+    ticket,
+    owner: currentUser.contact,
+    name: $('#reporterName').value.trim() || currentUser.name,
+    category: $('#reportCategory').value,
+    location: $('#reportLocation').value.trim(),
+    text: $('#reportText').value.trim(),
+    anonymous: $('#anonymousReport').checked,
+    status: 'Diproses',
+    date: new Date().toISOString()
+  };
+  reports.unshift(report);
+  store.set('reports', reports);
+  $('#complaintForm').reset();
+  closeModal('complaintModal');
+
+  $('#trackResult').classList.remove('hidden');
+  $('#trackResult').innerHTML = `<strong>Pengaduan berhasil dikirim!</strong><br>Nomor tiket: <b>${ticket}</b><br>Kategori: ${escapeHtml(report.category)}<br>Status awal: <b>Diproses</b>`;
+  $('#ticketInput').value = ticket;
+  toast(`Tiket ${ticket} berhasil dibuat.`);
+  setTimeout(() => openModal('trackModal'), 220);
+}
+
+const demoReports = [
+  { ticket: 'SW-2026-1042', category: 'Lingkungan', status: 'Diproses', location: 'Jalan Melati, RT 02' }
+];
+
+function trackTicket(e) {
+  e.preventDefault();
+  const ticket = $('#ticketInput').value.trim().toUpperCase();
+  const found = reports.find(r => r.ticket === ticket) || demoReports.find(r => r.ticket === ticket);
+  const box = $('#trackResult');
+  box.classList.remove('hidden');
+  box.innerHTML = found
+    ? `<strong>Tiket Ditemukan: ${found.ticket}</strong><br>Kategori: ${escapeHtml(found.category)}<br>Status: <b>${found.status}</b><br>Lokasi: ${escapeHtml(found.location || 'Tidak dicantumkan')}`
+    : 'Nomor tiket tidak ditemukan. Pastikan format benar (contoh: <b>SW-2026-1042</b>).';
+}
+
+function answerQuestion(q) {
+  const s = q.toLowerCase();
+  if (s.includes('pengadu') || s.includes('mengadu') || s.includes('lapor')) {
+    return 'Untuk membuat pengaduan, klik tombol “Buat Pengaduan”, masuk menggunakan akun demo, isi kategori & lokasi kejadian, lalu kirim untuk mendapatkan nomor tiket pelacakan.';
+  }
+  if (s.includes('layanan')) {
+    return 'SapaWarga melayani informasi Administrasi Umum, Surat Pengantar, Kependudukan, Bantuan Sosial, Lingkungan, dan Konsultasi Warga. Klik kartu layanan mana saja untuk melihat persyaratannya.';
+  }
+  if (s.includes('jadwal')) {
+    return 'Jadwal loket pelayanan: Senin–Kamis (08.00–15.00 WIB) dan Jumat (08.00–14.30 WIB). Layanan portal online aktif 24/7.';
+  }
+  if (s.includes('status') || s.includes('lacak') || s.includes('tiket')) {
+    return 'Buka menu “Lacak Pengaduan” di bagian Pengaduan, lalu masukkan nomor tiket (contoh: SW-2026-1042) untuk melihat perkembangan status laporan.';
+  }
+  if (s.includes('akun') || s.includes('daftar') || s.includes('masuk')) {
+    return 'Klik tombol Masuk atau Daftar di pojok kanan atas. Gunakan nama dan kontak contoh untuk mengakses Dashboard Warga.';
+  }
+  return 'Saya bisa membantu menjelaskan jenis layanan, jadwal operasional, cara membuat pengaduan, atau cara melacak tiket. Silakan pilih pertanyaan cepat di bawah!';
+}
+
+function addChatMessage(text, kind) {
+  const d = document.createElement('div');
+  d.className = kind === 'user' ? 'user-message' : 'bot-message';
+  d.textContent = text;
+  $('#chatMessages').append(d);
+  $('#chatMessages').scrollTop = $('#chatMessages').scrollHeight;
+}
+
+function sendChat(q) {
+  if (!q.trim()) return;
+  addChatMessage(q, 'user');
+  setTimeout(() => addChatMessage(answerQuestion(q), 'bot'), 240);
+}
+
+$('#todayLabel').textContent = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric'
+}).format(new Date());
+
+$('#menuToggle').addEventListener('click', () => {
+  const open = $('#mainNav').classList.toggle('open');
+  $('#menuToggle').setAttribute('aria-expanded', String(open));
+});
+
+$$('.nav-link').forEach(a => a.addEventListener('click', () => {
+  $('#mainNav').classList.remove('open');
+  $('#menuToggle').setAttribute('aria-expanded', 'false');
+  $$('.nav-link').forEach(n => n.classList.toggle('active', n === a));
+}));
+
+const sections = $$('main section[id]');
+window.addEventListener('scroll', () => {
+  const scrollPos = window.scrollY + 140;
+  sections.forEach(sec => {
+    if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+      const id = sec.getAttribute('id');
+      $$('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
+    }
+  });
+}, { passive: true });
+
+$('#themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  const dark = document.body.classList.contains('dark');
+  store.set('dark', dark);
+  $('#themeToggle').textContent = dark ? '☀' : '☾';
+});
+if (store.get('dark', false)) {
+  document.body.classList.add('dark');
+  $('#themeToggle').textContent = '☀';
+}
+
+syncAuthUI();
+
+$('#loginOpen').addEventListener('click', () => {
+  if (currentUser) {
+    showDashboard();
+  } else {
+    setAuthMode('login');
+    openModal('authModal');
+    setTimeout(() => $('#authContact').focus(), 100);
+  }
+});
+
+$('#registerOpen').addEventListener('click', () => {
+  setAuthMode('register');
+  openModal('authModal');
+  setTimeout(() => $('#authName').focus(), 100);
+});
+
+$$('[data-auth]').forEach(b => b.addEventListener('click', () => {
+  setAuthMode(b.dataset.auth);
+}));
+
+$('#authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const contact = $('#authContact').value.trim();
+  const nameInput = $('#authName').value.trim();
+  const name = authMode === 'login'
+    ? (nameInput || contact.split('@')[0] || 'Warga Demo')
+    : nameInput;
+
+  if (!name || !contact) {
+    toast('Lengkapi nama dan kontak contoh terlebih dahulu.');
+    return;
+  }
+  currentUser = { name, contact };
+  store.set('user', currentUser);
+  syncAuthUI();
+  closeModal('authModal');
+  toast(`Selamat datang, ${currentUser.name}!`);
+  showDashboard();
+});
+
+$('#logoutBtn').addEventListener('click', () => {
+  currentUser = null;
+  store.set('user', null);
+  syncAuthUI();
+  closeModal('dashboardModal');
+  toast('Kamu sudah keluar dari akun demo.');
+});
+
+$('#dashNewComplaint').addEventListener('click', () => {
+  closeModal('dashboardModal');
+  $('#reporterName').value = currentUser.name;
+  openModal('complaintModal');
+});
+
+$('#dashboardReports').addEventListener('click', e => {
+  const completeTicket = e.target.dataset.complete;
+  const deleteTicket = e.target.dataset.delete;
+  if (completeTicket) {
+    const item = reports.find(r => r.ticket === completeTicket);
+    if (item) {
+      item.status = 'Selesai';
+      store.set('reports', reports);
+      toast(`Tiket ${completeTicket} ditandai Selesai.`);
+      showDashboard();
+    }
+  }
+  if (deleteTicket) {
+    reports = reports.filter(r => r.ticket !== deleteTicket);
+    store.set('reports', reports);
+    toast(`Riwayat tiket ${deleteTicket} dihapus.`);
+    showDashboard();
+  }
+});
+
+$('#complaintOpen').addEventListener('click', () => {
+  if (requireLogin()) {
+    $('#reporterName').value = currentUser.name;
+    openModal('complaintModal');
+  }
+});
+$('#complaintForm').addEventListener('submit', submitComplaint);
+
+$('#trackOpen').addEventListener('click', () => {
+  openModal('trackModal');
+  $('#trackResult').classList.add('hidden');
+});
+$('#trackForm').addEventListener('submit', trackTicket);
+
+$('#allServicesBtn').addEventListener('click', () => openInfo('Panduan semua layanan'));
+$$('.service-card').forEach(b => b.addEventListener('click', () => openInfo(b.dataset.service)));
+$$('[data-info]').forEach(b => b.addEventListener('click', () => openInfo(b.dataset.info)));
+
+$('#infoActionComplaint').addEventListener('click', () => {
+  closeModal('infoModal');
+  if (requireLogin()) {
+    $('#reporterName').value = currentUser.name;
+    if (['Lingkungan', 'Administrasi'].includes(lastOpenedTopic)) {
+      $('#reportCategory').value = lastOpenedTopic;
+    }
+    openModal('complaintModal');
+  }
+});
+
+$('#infoSearch').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  let visible = 0;
+  $$('.announcement').forEach(card => {
+    const show = card.textContent.toLowerCase().includes(q);
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  $('#noInfo').classList.toggle('hidden', visible > 0);
+});
+
+$('#searchClear').addEventListener('click', () => {
+  $('#infoSearch').value = '';
+  $('#infoSearch').dispatchEvent(new Event('input'));
+});
+
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+$$('.modal-backdrop').forEach(back => back.addEventListener('click', e => {
+  if (e.target === back) closeModal(back.id);
+}));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $$('.modal-backdrop:not(.hidden)').forEach(m => closeModal(m.id));
+    $('#chatPanel').classList.add('hidden');
+  }
+});
+
+$('#assistantFab').addEventListener('click', () => $('#chatPanel').classList.toggle('hidden'));
+$('#assistantFooter').addEventListener('click', e => {
+  e.preventDefault();
+  $('#chatPanel').classList.remove('hidden');
+});
+$('#faqFooter').addEventListener('click', e => {
+  e.preventDefault();
+  $('#chatPanel').classList.remove('hidden');
+  sendChat('Apa saja layanan yang tersedia?');
+});
+$('#chatClose').addEventListener('click', () => $('#chatPanel').classList.add('hidden'));
+$('#chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('#chatInput').value;
+  $('#chatInput').value = '';
+  sendChat(q);
+});
+$$('[data-question]').forEach(b => b.addEventListener('click', () => sendChat(b.dataset.question)));
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  $$('.reveal').forEach(el => revealObserver.observe(el));
+} else {
+  $$('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+  </script>
+</body>
+</html>
